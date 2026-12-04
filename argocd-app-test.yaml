@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: shortlink-test
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: 'https://github.com/wdd5603/topline-appwdd.git'
+    targetRevision: HEAD
+    path: overlays/test
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: shortlink-test
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+    - CreateNamespace=true

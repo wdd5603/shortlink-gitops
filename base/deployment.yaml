@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shortlink-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: shortlink-api
+  template:
+    metadata:
+      labels:
+        app: shortlink-api
+    spec:
+      containers:
+      - name: api
+        image: shortlink-api:v1
+        ports:
+        - containerPort: 8080
+        envFrom:
+        - configMapRef:
+            name: shortlink-config
+        - secretRef:
+            name: shortlink-db-secret
