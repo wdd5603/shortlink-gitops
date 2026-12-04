@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
       - name: api
-        image: shortlink-api:v1
+        image: nginx
         ports:
         - containerPort: 8080
         envFrom:
