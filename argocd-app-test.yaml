@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: 'https://github.com/wdd5603/topline-appwdd.git'
+    repoURL: 'https://github.com/wdd5603/shortlink-gitops.git'
     targetRevision: HEAD
     path: overlays/test
   destination:
