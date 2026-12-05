@@ -3,5 +3,6 @@ kind: Kustomization
 namespace: shortlink-prod
 resources:
 - ../../base
+- new-sealed-secret.yaml
 patches:
 - path: patch-replicas.yaml
